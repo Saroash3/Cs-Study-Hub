@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Study Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>CS Study Hub</h1>
+        <p>Your Computer Science Learning Resource</p>
+        <nav>
+            <a href="index.html" class="nav-link active">Resources</a>
+            <a href="schedule.html" class="nav-link">Schedule</a>
+            <a href="progress.html" class="nav-link">Progress</a>
+            <a href="notes.html" class="nav-link">Notes</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="stats">
+            <div class="stat-card">
+                <h3 id="totalResources">0</h3>
+                <p>Total Resources</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="favoriteCount">0</h3>
+                <p>Favorites</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="subjectCount">0</h3>
+                <p>Subjects</p>
+            </div>
+        </section>
+
+        <section class="controls">
+            <div class="search-filter">
+                <input type="text" id="searchInput" placeholder="Search resources...">
+                <select id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="notes">Notes</option>
+                    <option value="tutorial">Tutorials</option>
+                    <option value="project">Projects</option>
+                    <option value="reference">References</option>
+                </select>
+                <select id="favoriteFilter">
+                    <option value="">All Resources</option>
+                    <option value="true">Favorites Only</option>
+                </select>
+            </div>
+            <button id="addResourceBtn" class="btn-primary">+ Add Resource</button>
+        </section>
+
+        <section class="add-form" id="addForm" style="display: none;">
+            <h2 id="formTitle">Add New Resource</h2>
+            <form id="resourceForm">
+                <input type="hidden" id="resourceId">
+                <input type="text" id="title" placeholder="Resource Title" required>
+                <select id="type" required>
+                    <option value="">Select Type</option>
+                    <option value="notes">Notes</option>
+                    <option value="tutorial">Tutorial</option>
+                    <option value="project">Project</option>
+                    <option value="reference">Reference</option>
+                </select>
+                <input type="text" id="subject" placeholder="Subject (e.g., Data Structures)" required>
+                <input type="url" id="url" placeholder="URL (optional)">
+                <textarea id="description" placeholder="Description" required></textarea>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary" id="submitBtn">Add Resource</button>
+                    <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="resources" id="resourcesList">
+            <div class="loading">Loading resources...</div>
+        </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

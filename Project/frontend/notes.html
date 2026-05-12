@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Notes - CS Study Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>CS Study Hub</h1>
+        <p>Your Computer Science Learning Resource</p>
+        <nav>
+            <a href="index.html" class="nav-link">Resources</a>
+            <a href="schedule.html" class="nav-link">Schedule</a>
+            <a href="progress.html" class="nav-link">Progress</a>
+            <a href="notes.html" class="nav-link active">Notes</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="stats">
+            <div class="stat-card">
+                <h3 id="totalNotes">0</h3>
+                <p>Total Notes</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="pinnedNotes">0</h3>
+                <p>Pinned</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="uniqueSubjects">0</h3>
+                <p>Subjects</p>
+            </div>
+        </section>
+
+        <section class="controls">
+            <div class="search-filter">
+                <input type="text" id="searchInput" placeholder="Search notes...">
+                <select id="subjectFilter">
+                    <option value="">All Subjects</option>
+                </select>
+                <select id="pinnedFilter">
+                    <option value="">All Notes</option>
+                    <option value="true">Pinned Only</option>
+                </select>
+            </div>
+            <button id="addNoteBtn" class="btn-primary">+ Add Note</button>
+        </section>
+
+        <section class="add-form" id="addForm" style="display: none;">
+            <h2 id="formTitle">Add Study Note</h2>
+            <form id="noteForm">
+                <input type="hidden" id="noteId">
+                <input type="text" id="title" placeholder="Note Title" required>
+                <input type="text" id="subject" placeholder="Subject (e.g., Data Structures)" required>
+                <textarea id="content" placeholder="Note Content" rows="8" required></textarea>
+                <input type="text" id="tags" placeholder="Tags (comma-separated, e.g., arrays, complexity)">
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary" id="submitBtn">Add Note</button>
+                    <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="resources" id="notesList">
+            <div class="loading">Loading notes...</div>
+        </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="notes.js"></script>
+</body>
+</html>

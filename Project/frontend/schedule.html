@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Schedule - CS Study Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>CS Study Hub</h1>
+        <p>Your Computer Science Learning Resource</p>
+        <nav>
+            <a href="index.html" class="nav-link">Resources</a>
+            <a href="schedule.html" class="nav-link active">Schedule</a>
+            <a href="progress.html" class="nav-link">Progress</a>
+            <a href="notes.html" class="nav-link">Notes</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="stats">
+            <div class="stat-card">
+                <h3 id="todaySessions">0</h3>
+                <p>Today's Sessions</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="completedSessions">0</h3>
+                <p>Completed</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalHours">0</h3>
+                <p>Total Hours</p>
+            </div>
+        </section>
+
+        <section class="controls">
+            <div class="search-filter">
+                <input type="date" id="dateFilter" value="">
+                <select id="statusFilter">
+                    <option value="">All Sessions</option>
+                    <option value="planned">Planned</option>
+                    <option value="completed">Completed</option>
+                    <option value="missed">Missed</option>
+                </select>
+            </div>
+            <button id="addSessionBtn" class="btn-primary">+ Add Session</button>
+        </section>
+
+        <section class="add-form" id="addForm" style="display: none;">
+            <h2 id="formTitle">Add Study Session</h2>
+            <form id="sessionForm">
+                <input type="hidden" id="sessionId">
+                <input type="text" id="subject" placeholder="Subject (e.g., Data Structures)" required>
+                <input type="text" id="topic" placeholder="Topic (e.g., Binary Trees)" required>
+                <input type="date" id="scheduledDate" required>
+                <input type="time" id="startTime" required>
+                <input type="number" id="duration" placeholder="Duration (minutes)" min="15" max="480" required>
+                <textarea id="notes" placeholder="Session notes (optional)" rows="3"></textarea>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary" id="submitBtn">Add Session</button>
+                    <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="resources" id="sessionsList">
+            <div class="loading">Loading schedule...</div>
+        </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="schedule.js"></script>
+</body>
+</html>
